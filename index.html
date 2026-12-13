@@ -83,10 +83,10 @@ nav a.pill:hover{color:#fff;filter:brightness(1.1)}
       </div>
     </div>
     <div class="cards">
-      <a class="mini" href="#p-radiology"><svg viewBox="0 0 200 96" preserveAspectRatio="none" aria-hidden="true"><g fill="#c3c8dc"><rect x="16" y="20" width="40" height="18" rx="3"/><rect x="62" y="20" width="40" height="18" rx="3"/><rect x="108" y="20" width="40" height="18" rx="3"/></g><path d="M16 78 L44 66 L72 70 L100 56 L128 60 L156 46 L184 50" fill="none" stroke="#2f5bea" stroke-width="3"/><rect x="154" y="20" width="30" height="18" rx="3" fill="#7a3fe4"/></svg><div><strong>Radiology dashboard</strong><small>10,622 exams, six KPIs</small></div></a>
+      <a class="mini" href="#p-radiology"><svg viewBox="0 0 200 96" preserveAspectRatio="none" aria-hidden="true"><g fill="#c3c8dc"><rect x="16" y="20" width="40" height="18" rx="3"/><rect x="62" y="20" width="40" height="18" rx="3"/><rect x="108" y="20" width="40" height="18" rx="3"/></g><path d="M16 78 L44 66 L72 70 L100 56 L128 60 L156 46 L184 50" fill="none" stroke="#2f5bea" stroke-width="3"/><rect x="154" y="20" width="30" height="18" rx="3" fill="#7a3fe4"/></svg><div><strong>Operations dashboard</strong><small>10,622 exams, six KPIs</small></div></a>
       <a class="mini" href="#p-movie"><svg viewBox="0 0 200 96" preserveAspectRatio="none" aria-hidden="true"><rect x="16" y="22" width="72" height="12" rx="3" fill="#c3c8dc"/><rect x="16" y="42" width="96" height="12" rx="3" fill="#c3c8dc"/><rect x="16" y="62" width="150" height="12" rx="3" fill="#2f5bea"/></svg><div><strong>Movie recommender</strong><small>Liked in top 10: 52% → 60%</small></div></a>
-      <a class="mini" href="#p-nlp"><svg viewBox="0 0 200 96" preserveAspectRatio="none" aria-hidden="true"><path d="M18 84 C 30 30, 60 18, 184 12" fill="none" stroke="#2f5bea" stroke-width="3"/><path d="M18 84 C 70 60, 120 36, 184 22" fill="none" stroke="#7a3fe4" stroke-width="2.5"/><path d="M18 84 L184 12" stroke="#a3a9c4" stroke-dasharray="4 4"/></svg><div><strong>Medical text NLP</strong><small>14,438 abstracts, AUC 0.87</small></div></a>
-      <a class="mini" href="#p-ckd"><svg viewBox="0 0 200 96" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><g id="dots"></g></svg><div><strong>Early CKD screening</strong><small>70 of 75 cases caught</small></div></a>
+      <a class="mini" href="#p-nlp"><svg viewBox="0 0 200 96" preserveAspectRatio="none" aria-hidden="true"><path d="M18 84 C 30 30, 60 18, 184 12" fill="none" stroke="#2f5bea" stroke-width="3"/><path d="M18 84 C 70 60, 120 36, 184 22" fill="none" stroke="#7a3fe4" stroke-width="2.5"/><path d="M18 84 L184 12" stroke="#a3a9c4" stroke-dasharray="4 4"/></svg><div><strong>Text classification</strong><small>14,438 abstracts, AUC 0.87</small></div></a>
+      <a class="mini" href="#p-ckd"><svg viewBox="0 0 200 96" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><g id="dots"></g></svg><div><strong>Early risk flagging</strong><small>70 of 75 cases caught</small></div></a>
       <a class="mini" href="#p-nabdh"><svg viewBox="0 0 200 96" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M74 14h52a8 8 0 0 1 8 8v34a8 8 0 0 1-8 8H98l-16 14V64h-8a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#2f5bea"/><path d="M76 40h14l6-12 9 24 6-12h15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="150" cy="62" r="9" fill="#7a3fe4"/></svg><div><strong>Nabdh</strong><small>AI pre-visit summaries</small></div></a>
       <a class="mini" href="#p-more"><svg viewBox="0 0 200 96" preserveAspectRatio="none" aria-hidden="true"><path d="M16 18 H60 V30 H100 V42 H140 V50 H184" fill="none" stroke="#2f5bea" stroke-width="3"/><path d="M16 18 H44 V44 H80 V62 H116 V76 H184" fill="none" stroke="#7a3fe4" stroke-width="3"/></svg><div><strong>Survival, thesis, more</strong><small>Cox models, RCTs, EDA</small></div></a>
     </div>
@@ -145,7 +145,7 @@ svg text{font:12px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:va
       <div class="proj-grid">
         <div>
           <span class="tag">Business intelligence · Python, Dash, Plotly</span>
-          <h3>Radiology operations dashboard</h3>
+          <h3>Operations KPI dashboard</h3>
           <dl><dt>Problem</dt><dd>Report delays, idle scanners and no-shows sit in the RIS, but managers rarely see them in one place.</dd>
           <dt>Method</dt><dd>KPI set designed from four years running MRI and CT: turnaround by priority against 24-hour and 2-hour targets, utilization, waits, retakes, no-shows and unread backlog, filtered by modality.</dd>
           <dt>Finding</dt><dd>On this simulated quarter the department looks healthy overall (82% of routine reports within 24 hours), but the filter shows the problem is concentrated: MRI and mammography almost never meet the target.</dd></dl>
@@ -186,7 +186,7 @@ svg text{font:12px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:va
       <div class="proj-grid">
         <div>
           <span class="tag">NLP · spaCy, scikit-learn, TensorFlow, gensim</span>
-          <h3>Classifying 14,438 medical abstracts by disease area</h3>
+          <h3>Classifying 14,438 research abstracts by topic</h3>
           <dl><dt>Problem</dt><dd>Review teams spend hours sorting new papers by topic before reading what matters.</dd>
           <dt>Method</dt><dd>Lemmatized text; TF-IDF with Naive Bayes and Logistic Regression; Word2Vec with a CNN and a BiLSTM. Model chosen on validation only; test set used once; three identical reruns.</dd>
           <dt>Result</dt><dd>The tuned linear model beat both deep models (macro AUC 0.87). Most errors trace to one vague "general pathological" label.</dd></dl>
@@ -220,8 +220,8 @@ svg text{font:12px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:va
     <article class="proj" id="p-ckd">
       <div class="proj-grid">
         <div>
-          <span class="tag">Clinical prediction · Python, Random Forest, SHAP</span>
-          <h3>Can a routine blood count flag early kidney disease?</h3>
+          <span class="tag">Classification · Python, Random Forest, SHAP</span>
+          <h3>Can routine data flag risk early?</h3>
           <dl><dt>Problem</dt><dd>CKD is found late because kidney-specific tests are only ordered once someone already suspects it.</dd>
           <dt>Method</dt><dd>Random Forest on 12 routine features only (blood count, blood pressure, history), shallow trees for 400 patients, SHAP to explain each flag.</dd>
           <dt>Result</dt><dd>70 of 75 held-out CKD cases caught with no false alarms. Not deployable yet: 62% of the sample has CKD, far more than in a typical clinic.</dd></dl>
@@ -239,8 +239,8 @@ svg text{font:12px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:va
     <article class="proj" id="p-nabdh">
       <div class="proj-grid">
         <div>
-          <span class="tag">Health product · React, Node, PostgreSQL, Gemini</span>
-          <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px"><svg viewBox="0 0 48 48" width="52" height="52" style="flex:none" role="img" aria-label="Nabdh icon: a speech bubble with a pulse line"><defs><linearGradient id="nbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f5bea"/><stop offset="1" stop-color="#7a3fe4"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#nbg)"/><path d="M12 11h24a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H23l-8 7v-7h-3a4 4 0 0 1-4-4V15a4 4 0 0 1 4-4z" fill="#fff"/><path d="M12 22h6l3-6 5 12 3-6h7" fill="none" stroke="#2f5bea" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 style="margin:0">Nabdh: history-taking before the visit</h3></div>
+          <span class="tag">Product · React, Node, PostgreSQL, Gemini</span>
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px"><svg viewBox="0 0 48 48" width="52" height="52" style="flex:none" role="img" aria-label="Nabdh icon: a speech bubble with a pulse line"><defs><linearGradient id="nbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f5bea"/><stop offset="1" stop-color="#7a3fe4"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#nbg)"/><path d="M12 11h24a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H23l-8 7v-7h-3a4 4 0 0 1-4-4V15a4 4 0 0 1 4-4z" fill="#fff"/><path d="M12 22h6l3-6 5 12 3-6h7" fill="none" stroke="#2f5bea" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 style="margin:0">Nabdh: AI summaries before the appointment</h3></div>
           <dl><dt>Problem</dt><dd>Short clinic visits lose minutes to patients recalling symptoms, medications and dates.</dd>
           <dt>Method</dt><dd>Team-built in SDAIA's process-improvement program. I added the AI layer (structured, no-diagnosis summary and voice-note transcription) and a free standalone deployment.</dd>
           <dt>Result</dt><dd>A working Arabic-first app. Time saved is a design goal, not yet measured; the README sets out a one-clinic pilot to test it.</dd></dl>
@@ -274,10 +274,10 @@ svg text{font:12px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:va
     <div id="p-more" style="padding-top:12px">
       <h3 style="margin-bottom:16px">More work</h3>
       <div class="more">
-        <article><span class="tag">Survival analysis · R</span><h4>Survival and risk on 92,000 patients</h4><div class="pipe"><span>EHR extract</span><span>Kaplan-Meier</span><span>Cox regression</span></div><p>Identified high-risk groups to support preventive care. Code is private under a data-use agreement.</p><span class="note" style="margin:0">Method walkthrough on request</span></article>
-        <article><span class="tag">Research · MSc thesis</span><h4>ML generalization across RCTs</h4><div class="pipe"><span>Trial data</span><span>Evaluation</span><span>Development</span></div><p>How well machine-learning models transfer from one randomized controlled trial to another. Distinction-level MSc thesis.</p><span class="note" style="margin:0">Private repository</span></article>
-        <article><span class="tag">Clinical ML · R, tidymodels</span><h4>Pediatric appendicitis prediction</h4><div class="pipe"><span>Imputation</span><span>Random Forest</span><span>5-fold tuning</span><span>ROC AUC</span></div><p>Supports the operate or don't-operate call, judged on sensitivity and specificity because the two errors cost differently.</p><a href="https://github.com/Shmadhi/Appendicitis_Prediction_using_RandomForest">Code →</a></article>
-        <article><span class="tag">EDA · pandas, seaborn</span><h4>Synthea synthetic EHR exploration</h4><div class="pipe"><span>Patients</span><span>Conditions</span><span>Cleaning</span><span>Plots</span></div><p>Joining and cleaning synthetic patient and condition tables, then profiling the most frequent conditions by demographics.</p><a href="https://github.com/Shmadhi/Synthea_EDA">Code →</a></article>
+        <article><span class="tag">Survival analysis · R</span><h4>Survival and risk modeling on 92,000 records</h4><div class="pipe"><span>EHR extract</span><span>Kaplan-Meier</span><span>Cox regression</span></div><p>Identified high-risk groups to support preventive care. Code is private under a data-use agreement.</p><span class="note" style="margin:0">Method walkthrough on request</span></article>
+        <article><span class="tag">Research · MSc thesis</span><h4>ML generalization across trials</h4><div class="pipe"><span>Trial data</span><span>Evaluation</span><span>Development</span></div><p>How well machine-learning models transfer from one randomized controlled trial to another. Distinction-level MSc thesis.</p><span class="note" style="margin:0">Private repository</span></article>
+        <article><span class="tag">ML · R, tidymodels</span><h4>Classifier for a high-stakes yes/no call</h4><div class="pipe"><span>Imputation</span><span>Random Forest</span><span>5-fold tuning</span><span>ROC AUC</span></div><p>Supports the operate or don't-operate call, judged on sensitivity and specificity because the two errors cost differently.</p><a href="https://github.com/Shmadhi/Appendicitis_Prediction_using_RandomForest">Code →</a></article>
+        <article><span class="tag">EDA · pandas, seaborn</span><h4>Synthetic records exploration</h4><div class="pipe"><span>Patients</span><span>Conditions</span><span>Cleaning</span><span>Plots</span></div><p>Joining and cleaning synthetic patient and condition tables, then profiling the most frequent conditions by demographics.</p><a href="https://github.com/Shmadhi/Synthea_EDA">Code →</a></article>
       </div>
     </div>
   </div>
