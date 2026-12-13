@@ -361,6 +361,13 @@ svg text{font:12px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:va
 .mix .stack i:first-child{border-radius:4px 0 0 4px}.mix .stack i:last-child{border-radius:0 4px 4px 0}
 .ws .post span{flex:1;color:var(--ink);font-size:15px}
 .ws .posts{display:grid;gap:10px;margin-top:12px}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.6fr);gap:12px;align-items:start;margin-top:20px}
+.shots a{display:block;text-decoration:none;color:inherit}
+.shots img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;object-position:right;border-radius:12px;border:1px solid var(--rule);transition:transform .2s}
+.shots a:hover img{transform:translateY(-3px)}
+.shots .poll img{aspect-ratio:6/5;object-fit:contain;background:#262626}
+.shots span{display:block;font-size:14px;color:var(--mut);margin-top:6px}
+@media(max-width:760px){.shots{grid-template-columns:1fr}.shots .poll img{aspect-ratio:auto}}
 @media(max-width:760px){.ws-grid{grid-template-columns:1fr}}
 @media(max-width:760px){.dal .grid{grid-template-columns:1fr}}
 </style>
@@ -400,6 +407,11 @@ svg text{font:12px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:va
             <a class="post" href="https://www.linkedin.com/posts/saai-sa_aebaepaehaey-aepaesaebaepaehaeyaeuabraesaesaetaehaezaepaer-activity-7510315720103235586-OMXM"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0a66c2"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 10v7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span>Workshop announcement</span><em>Open →</em></a>
           </div>
         </div>
+      </div>
+      <div class="shots">
+        <a href="img/workshop-title.jpg" target="_blank" rel="noopener"><img src="img/workshop-title.jpg" alt="Workshop title slide: building predictive models to support diagnosis and medical decisions" loading="lazy"><span>Title slide</span></a>
+        <a href="img/workshop-intro.jpg" target="_blank" rel="noopener"><img src="img/workshop-intro.jpg" alt="Presenter introduction slide for Shaykhah Almadhi" loading="lazy"><span>Presenter slide</span></a>
+        <a class="poll" href="img/workshop-poll.jpg" target="_blank" rel="noopener"><img src="img/workshop-poll.jpg" alt="Live poll: 39 of 41 participants answered; 67% technical, 26% healthcare, 8% other" loading="lazy"><span>Live audience poll</span></a>
       </div>
     </div>
   </div>
