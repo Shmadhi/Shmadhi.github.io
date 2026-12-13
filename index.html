@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shaykhah Almadhi Portfolio</title>
+<meta name="claude:search" content="A professional data science portfolio with an indigo hero, a row of project result cards, an interactive career timeline and project sections with live charts: a radiology operations dashboard filterable by modality, model comparisons for a movie recommender and a medical text classifier, and a patient dot chart for kidney disease screening. Modern blue and violet palette on white; resembles a personal portfolio or analytics showcase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  professional, modern, precise: an analyst's portfolio that proves claims with charts
+   IDEA   an analytics workspace: each project is a panel with its own live chart, like a well-made BI report
+   PICTURE the radiology operations dashboard, plus a row of result cards drawn from every repository
+   COLOUR white ground, deep indigo hero field, blue for data marks, violet as the one sharp accent
+   TYPE   Plus Jakarta Sans (display) + Inter (text)
+   LAYOUT hero across the top with result cards beneath; sections as bands; text beside chart; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d18);--ink:light-dark(#111427,#eceefa);--mut:light-dark(#596079,#a3a9c4);--soft:light-dark(#f4f5fb,#121528);--card:light-dark(#ffffff,#161a31);--rule:light-dark(#e3e6f2,#262b48);--hero:light-dark(#25226b,#191748);--blue:light-dark(#2f5bea,#7194ff);--violet:light-dark(#7a3fe4,#b08cff);--quiet:light-dark(#c3c8dc,#3b4166);--good:light-dark(#11865b,#4fd1a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}h3{font-size:clamp(22px,2.4vw,28px);font-weight:700}
+a{color:inherit}p{margin:0 0 .8em;max-width:68ch}
+.band{padding-block:clamp(40px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.mut{color:var(--mut)}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between;padding:10px max(5vw,16px)}
+nav b{font-family:"Plus Jakarta Sans",sans-serif;font-size:18px;font-weight:800}
+nav ul{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;margin:0;padding:0;list-style:none}
+nav a{text-decoration:none;color:var(--mut);padding:8px 2px;display:inline-block;font-size:15px}
+nav a:hover{color:var(--blue)}
+nav a.pill{color:#fff;background:var(--blue);padding:8px 14px;border-radius:8px}
+nav a.pill:hover{color:#fff;filter:brightness(1.1)}
+</style>
+<nav><div class="wrap"><b>Shaykhah Almadhi</b><ul><li><a href="#work">Work</a></li><li><a href="#story">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#dal">Dal</a></li><li><a class="pill" href="https://www.linkedin.com/in/shaykhah-a/">LinkedIn</a></li></ul></div></nav>
+
+<style>
+.hero{background:var(--hero);color:#f1f0ff;padding-bottom:clamp(40px,5vw,64px)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px 56px;align-items:end}
+.hero h1{font-size:clamp(38px,5.4vw,64px);font-weight:800}
+.hero .lede{font-size:clamp(17px,1.5vw,19px);margin:18px 0 0;max-width:46ch;color:#d9d7ff}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:9px;text-decoration:none;font-weight:600}
+.cta .p{background:#fff;color:#25226b}.cta .s{border:1px solid rgba(255,255,255,.4);color:#fff}
+.cta a:hover{filter:brightness(1.08)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.facts div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px 16px}
+.facts b{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:28px;font-weight:800;line-height:1.1}
+.facts span{font-size:14px;color:#cfccf7}
+.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:clamp(32px,4vw,48px)}
+.mini{background:#fff;color:#111427;border-radius:12px;text-decoration:none;display:flex;flex-direction:column;overflow:hidden;transition:transform .2s}
+.mini:hover{transform:translateY(-3px)}
+.mini svg{display:block;width:100%;height:96px;background:#f2f3fb}
+.mini div{padding:10px 12px 12px}
+.mini strong{display:block;font-size:14px;line-height:1.3}
+.mini small{display:block;font-size:13px;color:#596079;line-height:1.35;margin-top:3px}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.hero .top{grid-template-columns:1fr}}
+@media(max-width:520px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1 style="font-size:clamp(19px,2vw,24px);font-weight:600;line-height:1.45;max-width:46ch">A professional who speaks both languages, data and clinical care, committed to bridging healthcare expertise and data science to create innovative solutions that facilitate growth and drive evidence-based decision-making.</h1>
+        <div class="cta"><a class="p" href="#work">See the work</a><a class="s" href="https://www.linkedin.com/in/shaykhah-a/">LinkedIn</a><a class="s" href="https://github.com/Shmadhi">GitHub</a></div>
+      </div>
+      <div class="facts">
+        <div><b>5+ yrs</b><span>Clinical experience, three hospitals</span></div>
+        <div><b>MSc</b><span>Health Data Science, Birmingham, Distinction</span></div>
+        <div><b>SHC</b><span>Data science intern, national health data</span></div>
+        <div><b>Dal</b><span>Project manager, data and AI nonprofit</span></div>
+      </div>
+    </div>
+    <div class="cards">
+      <a class="mini" href="#p-radiology"><svg viewBox="0 0 200 96" preserveAspectRatio="none" aria-hidden="true"><g fill="#c3c8dc"><rect x="16" y="20" width="40" height="18" rx="3"/><rect x="62" y="20" width="40" height="18" rx="3"/><rect x="108" y="20" width="40" height="18" rx="3"/></g><path d="M16 78 L44 66 L72 70 L100 56 L128 60 L156 46 L184 50" fill="none" stroke="#2f5bea" stroke-width="3"/><rect x="154" y="20" width="30" height="18" rx="3" fill="#7a3fe4"/></svg><div><strong>Radiology dashboard</strong><small>10,622 exams, six KPIs</small></div></a>
+      <a class="mini" href="#p-movie"><svg viewBox="0 0 200 96" preserveAspectRatio="none" aria-hidden="true"><rect x="16" y="22" width="72" height="12" rx="3" fill="#c3c8dc"/><rect x="16" y="42" width="96" height="12" rx="3" fill="#c3c8dc"/><rect x="16" y="62" width="150" height="12" rx="3" fill="#2f5bea"/></svg><div><strong>Movie recommender</strong><small>Liked in top 10: 52% → 60%</small></div></a>
+      <a class="mini" href="#p-nlp"><svg viewBox="0 0 200 96" preserveAspectRatio="none" aria-hidden="true"><path d="M18 84 C 30 30, 60 18, 184 12" fill="none" stroke="#2f5bea" stroke-width="3"/><path d="M18 84 C 70 60, 120 36, 184 22" fill="none" stroke="#7a3fe4" stroke-width="2.5"/><path d="M18 84 L184 12" stroke="#a3a9c4" stroke-dasharray="4 4"/></svg><div><strong>Medical text NLP</strong><small>14,438 abstracts, AUC 0.87</small></div></a>
+      <a class="mini" href="#p-ckd"><svg viewBox="0 0 200 96" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><g id="dots"></g></svg><div><strong>Early CKD screening</strong><small>70 of 75 cases caught</small></div></a>
+      <a class="mini" href="#p-nabdh"><svg viewBox="0 0 200 96" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M74 14h52a8 8 0 0 1 8 8v34a8 8 0 0 1-8 8H98l-16 14V64h-8a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#2f5bea"/><path d="M76 40h14l6-12 9 24 6-12h15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="150" cy="62" r="9" fill="#7a3fe4"/></svg><div><strong>Nabdh</strong><small>AI pre-visit summaries</small></div></a>
+      <a class="mini" href="#p-more"><svg viewBox="0 0 200 96" preserveAspectRatio="none" aria-hidden="true"><path d="M16 18 H60 V30 H100 V42 H140 V50 H184" fill="none" stroke="#2f5bea" stroke-width="3"/><path d="M16 18 H44 V44 H80 V62 H116 V76 H184" fill="none" stroke="#7a3fe4" stroke-width="3"/></svg><div><strong>Survival, thesis, more</strong><small>Cox models, RCTs, EDA</small></div></a>
+    </div>
+  </div>
+</header>
+
+<style>
+.work{background:var(--soft)}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:clamp(20px,3vw,32px)}
+.sec-head p{margin:0;max-width:52ch}
+.proj{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:clamp(20px,3vw,32px);margin-bottom:20px}
+.proj-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.35fr);gap:24px 40px;align-items:start}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--violet);background:color-mix(in srgb,var(--violet) 12%,transparent);padding:4px 10px;border-radius:6px;margin-bottom:12px}
+.proj h3{margin-bottom:12px}
+.proj dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 14px;margin:14px 0}
+.proj dt{font-weight:600;font-size:15px}.proj dd{margin:0;color:var(--mut);font-size:15px}
+.links a{display:inline-flex;align-items:center;min-height:40px;margin-right:16px;font-weight:600;color:var(--blue);text-decoration:none}
+.links a:hover{text-decoration:underline}
+.viz h4{font-size:16px;font-weight:700;margin-bottom:4px}
+.note{font-size:13px;color:var(--mut);margin:10px 0 0}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.seg button{border:1px solid var(--rule);background:var(--card);border-radius:8px;padding:8px 12px;min-height:40px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px}
+.bar{height:14px;background:color-mix(in srgb,var(--quiet) 40%,transparent);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--quiet);border-radius:4px;transition:width .45s}
+.row.hi{font-weight:600}.row.hi .bar i{background:var(--blue)}.row.vi .bar i{background:var(--violet)}
+.row output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:860px){.proj-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3em}}
+</style>
+<section class="band work" id="work">
+  <div class="wrap">
+    <div class="sec-head"><h2>Selected work</h2><p class="mut">Every project states the problem, the method and a measured result, with the chart behind it. Where something didn't work, it says so.</p></div>
+
+<style>
+.dash{background:var(--soft);border:1px solid var(--rule);border-radius:14px;padding:16px}
+.dash-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
+.dash-top b{font-size:15px}
+.dash .seg{margin:10px 0}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kpi{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 12px}
+.kpi span{display:block;font-size:13px;color:var(--mut)}
+.kpi b{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:clamp(20px,2.2vw,26px);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi small{font-size:13px;color:var(--mut)}
+.kpi.warn b{color:var(--violet)}
+.dash-charts{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px;margin-top:8px}
+.dash-charts > div{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px}
+.dash-charts h5{margin:0 0 6px;font-size:14px;font-weight:600}
+.fig{position:relative;height:170px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:12px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--card);stroke-width:3px}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-charts{grid-template-columns:1fr}}
+</style>
+    <article class="proj" id="p-radiology">
+      <div class="proj-grid">
+        <div>
+          <span class="tag">Business intelligence · Python, Dash, Plotly</span>
+          <h3>Radiology operations dashboard</h3>
+          <dl><dt>Problem</dt><dd>Report delays, idle scanners and no-shows sit in the RIS, but managers rarely see them in one place.</dd>
+          <dt>Method</dt><dd>KPI set designed from four years running MRI and CT: turnaround by priority against 24-hour and 2-hour targets, utilization, waits, retakes, no-shows and unread backlog, filtered by modality.</dd>
+          <dt>Finding</dt><dd>On this simulated quarter the department looks healthy overall (82% of routine reports within 24 hours), but the filter shows the problem is concentrated: MRI and mammography almost never meet the target.</dd></dl>
+          <div class="links"><a href="https://github.com/Shmadhi/Radiology-Department-BI">Code →</a></div>
+        </div>
+        <div class="dash viz">
+          <div class="dash-top"><b>Radiology command center · Q1 2026</b><span class="note" style="margin:0">Simulated data from the repo's generator</span></div>
+          <div class="seg" id="modtabs" role="group" aria-label="Modality"></div>
+          <div class="kpis" id="kpis"></div>
+          <div class="dash-charts">
+            <div><h5 id="wtitle">Weekly exam volume</h5><div class="fig"><svg id="weekly" role="img" aria-label="Weekly exam volume"></svg></div></div>
+            <div><h5>Routine reports within 24 h</h5><div class="rows" id="r24"></div></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj" id="p-movie">
+      <div class="proj-grid">
+        <div>
+          <span class="tag">Recommender systems · Python, scikit-learn, sentence-transformers</span>
+          <h3>Movie recommender that tested its own taste model</h3>
+          <dl><dt>Problem</dt><dd>Rank movies for one person from a plain-English request, such as "a slow, atmospheric thriller under two hours".</dd>
+          <dt>Method</dt><dd>Collaborative filtering on MovieLens 32M (PureSVD), ridge regression to 343 personal ratings, hybrid TF-IDF and sentence-embedding search over plots and mood tags; 27 unit tests.</dd>
+          <dt>Result</dt><dd>The first, genre-based profile scored at chance. The collaborative model raised liked films in the top 10 from 52% (IMDb rating) to 60% over 50 cross-validation folds.</dd></dl>
+          <div class="links"><a href="https://github.com/Shmadhi/movie-recommender">Code and notebook →</a></div>
+        </div>
+        <div class="viz">
+          <h4>How well each model predicts held-out ratings</h4>
+          <div class="seg" id="mtabs" role="group" aria-label="Metric"></div>
+          <div class="rows" id="mrows"></div>
+          <p class="note" id="mnote"></p>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj" id="p-nlp">
+      <div class="proj-grid">
+        <div>
+          <span class="tag">NLP · spaCy, scikit-learn, TensorFlow, gensim</span>
+          <h3>Classifying 14,438 medical abstracts by disease area</h3>
+          <dl><dt>Problem</dt><dd>Review teams spend hours sorting new papers by topic before reading what matters.</dd>
+          <dt>Method</dt><dd>Lemmatized text; TF-IDF with Naive Bayes and Logistic Regression; Word2Vec with a CNN and a BiLSTM. Model chosen on validation only; test set used once; three identical reruns.</dd>
+          <dt>Result</dt><dd>The tuned linear model beat both deep models (macro AUC 0.87). Most errors trace to one vague "general pathological" label.</dd></dl>
+          <div class="links"><a href="https://github.com/Shmadhi/NLP_project_Medical_Abstracts">Code and notebook →</a></div>
+        </div>
+        <div class="viz">
+          <h4 id="ntitle">Test macro F1 by model</h4>
+          <div class="seg" id="ntabs" role="group" aria-label="View"><button data-v="model" aria-pressed="true">By model</button><button data-v="class" aria-pressed="false">AUC by class</button></div>
+          <div class="rows" id="nrows"></div>
+          <p class="note" id="nnote"></p>
+        </div>
+      </div>
+    </article>
+
+<style>
+.units{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px;margin:12px 0}
+.units span{aspect-ratio:1;border-radius:50%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.stats div{background:var(--soft);border-radius:10px;padding:10px 12px}
+.stats b{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:22px;font-weight:800}
+.stats span{font-size:13px;color:var(--mut)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.flow div{background:var(--soft);border-radius:10px;padding:14px;font-size:14px;line-height:1.45;position:relative}
+.flow b{display:block;font-size:15px;margin-bottom:4px}
+.flow div:nth-child(3){background:color-mix(in srgb,var(--violet) 14%,var(--card))}
+.flow div:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:12px;color:var(--mut)}
+@media(max-width:600px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow div::after{display:none}}
+</style>
+    <article class="proj" id="p-ckd">
+      <div class="proj-grid">
+        <div>
+          <span class="tag">Clinical prediction · Python, Random Forest, SHAP</span>
+          <h3>Can a routine blood count flag early kidney disease?</h3>
+          <dl><dt>Problem</dt><dd>CKD is found late because kidney-specific tests are only ordered once someone already suspects it.</dd>
+          <dt>Method</dt><dd>Random Forest on 12 routine features only (blood count, blood pressure, history), shallow trees for 400 patients, SHAP to explain each flag.</dd>
+          <dt>Result</dt><dd>70 of 75 held-out CKD cases caught with no false alarms. Not deployable yet: 62% of the sample has CKD, far more than in a typical clinic.</dd></dl>
+          <div class="links"><a href="https://github.com/Shmadhi/CKD_tutorial">Code and notebook →</a></div>
+        </div>
+        <div class="viz">
+          <h4>All 120 test patients, one dot each</h4>
+          <div class="units" id="units" role="img" aria-label="70 CKD cases caught, 5 missed, 45 healthy patients correctly cleared"></div>
+          <div class="legend"><span><i style="background:var(--blue)"></i>CKD caught (70)</span><span><i style="box-shadow:inset 0 0 0 2px var(--violet)"></i>CKD missed (5)</span><span><i style="background:var(--quiet)"></i>Healthy, cleared (45)</span></div>
+          <div class="stats"><div><b>93%</b><span>recall</span></div><div><b>100%</b><span>precision</span></div><div><b>0.99</b><span>ROC AUC</span></div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj" id="p-nabdh">
+      <div class="proj-grid">
+        <div>
+          <span class="tag">Health product · React, Node, PostgreSQL, Gemini</span>
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px"><svg viewBox="0 0 48 48" width="52" height="52" style="flex:none" role="img" aria-label="Nabdh icon: a speech bubble with a pulse line"><defs><linearGradient id="nbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f5bea"/><stop offset="1" stop-color="#7a3fe4"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#nbg)"/><path d="M12 11h24a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H23l-8 7v-7h-3a4 4 0 0 1-4-4V15a4 4 0 0 1 4-4z" fill="#fff"/><path d="M12 22h6l3-6 5 12 3-6h7" fill="none" stroke="#2f5bea" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 style="margin:0">Nabdh: history-taking before the visit</h3></div>
+          <dl><dt>Problem</dt><dd>Short clinic visits lose minutes to patients recalling symptoms, medications and dates.</dd>
+          <dt>Method</dt><dd>Team-built in SDAIA's process-improvement program. I added the AI layer (structured, no-diagnosis summary and voice-note transcription) and a free standalone deployment.</dd>
+          <dt>Result</dt><dd>A working Arabic-first app. Time saved is a design goal, not yet measured; the README sets out a one-clinic pilot to test it.</dd></dl>
+          <div class="links"><a href="https://github.com/Shmadhi/Nabdh">Code →</a></div>
+        </div>
+        <div class="viz">
+          <h4>From waiting room to doctor's screen</h4>
+          <div class="flow">
+            <div><b>Patient</b>Symptoms, medications, history and a voice note, in Arabic</div>
+            <div><b>Server</b>Validates and stores; audio is never saved</div>
+            <div><b>AI summary</b>Chief complaint, timeline, points to clarify; no diagnosis</div>
+            <div><b>Doctor</b>Scans a QR code and reads one page</div>
+          </div>
+          <p class="note">If the AI is unavailable, the visit still saves and the doctor sees the patient's own answers.</p>
+        </div>
+      </div>
+    </article>
+
+<style>
+.more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.more article{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px;display:flex;flex-direction:column}
+.more h4{font-size:17px;font-weight:700;margin:8px 0 6px}
+.more p{font-size:14px;color:var(--mut);margin:0 0 10px;flex:1}
+.more .pipe{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.more .pipe span{font-size:13px;background:var(--soft);border-radius:6px;padding:3px 8px}
+.more a{font-weight:600;color:var(--blue);text-decoration:none;font-size:14px}
+.more .tag{margin:0;align-self:flex-start}
+@media(max-width:1000px){.more{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.more{grid-template-columns:1fr}}
+</style>
+    <div id="p-more" style="padding-top:12px">
+      <h3 style="margin-bottom:16px">More work</h3>
+      <div class="more">
+        <article><span class="tag">Survival analysis · R</span><h4>Survival and risk on 92,000 patients</h4><div class="pipe"><span>EHR extract</span><span>Kaplan-Meier</span><span>Cox regression</span></div><p>Identified high-risk groups to support preventive care. Code is private under a data-use agreement.</p><span class="note" style="margin:0">Method walkthrough on request</span></article>
+        <article><span class="tag">Research · MSc thesis</span><h4>ML generalization across RCTs</h4><div class="pipe"><span>Trial data</span><span>Evaluation</span><span>Development</span></div><p>How well machine-learning models transfer from one randomized controlled trial to another. Distinction-level MSc thesis.</p><span class="note" style="margin:0">Private repository</span></article>
+        <article><span class="tag">Clinical ML · R, tidymodels</span><h4>Pediatric appendicitis prediction</h4><div class="pipe"><span>Imputation</span><span>Random Forest</span><span>5-fold tuning</span><span>ROC AUC</span></div><p>Supports the operate or don't-operate call, judged on sensitivity and specificity because the two errors cost differently.</p><a href="https://github.com/Shmadhi/Appendicitis_Prediction_using_RandomForest">Code →</a></article>
+        <article><span class="tag">EDA · pandas, seaborn</span><h4>Synthea synthetic EHR exploration</h4><div class="pipe"><span>Patients</span><span>Conditions</span><span>Cleaning</span><span>Plots</span></div><p>Joining and cleaning synthetic patient and condition tables, then profiling the most frequent conditions by demographics.</p><a href="https://github.com/Shmadhi/Synthea_EDA">Code →</a></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.story .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px 56px;align-items:start}
+.track{display:flex;height:44px;border-radius:8px;overflow:hidden;gap:2px}
+.track button{border:0;color:#fff;font-size:13px;font-weight:600;padding:0 8px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:filter .2s}
+.track button:hover{filter:brightness(1.12)}
+.track button[aria-pressed=true]{box-shadow:inset 0 -4px 0 rgba(255,255,255,.85)}
+.years{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px}
+.detail{margin-top:18px;background:var(--soft);border:1px solid var(--rule);border-radius:12px;padding:20px 22px;min-height:150px}
+.detail .when{font-size:14px;font-weight:600;color:var(--violet);margin-bottom:6px}
+.detail h4{font-size:20px;margin-bottom:8px}
+.story .legend i{border-radius:3px}
+@media(max-width:760px){.story .grid{grid-template-columns:1fr}.track button{font-size:0;padding:0}}
+</style>
+<section class="band story" id="story">
+  <div class="wrap grid">
+    <div>
+      <h2>Clinical experience is my edge.</h2>
+      <p style="margin-top:16px">Five years in CT, MRI and frontline stroke care taught me how hospital data is made: who enters it, where it breaks, and how a number on a dashboard becomes a decision at the scanner.</p>
+      <p>The MSc gave me the methods. Now I work between the two worlds, speaking to clinicians about workflows and to engineers about pipelines.</p>
+    </div>
+    <div>
+      <div class="track" id="track" role="group" aria-label="Career timeline: select a stage"></div>
+      <div class="years"><span>2019</span><span>2021</span><span>2023</span><span>2025</span><span>2027</span></div>
+      <div class="legend" style="margin-top:12px"><span><i style="background:var(--blue)"></i>Clinical</span><span><i style="background:var(--violet)"></i>Data science</span><span><i style="background:#6b7190"></i>Training and community</span></div>
+      <div class="detail" id="detail" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.skills{background:var(--soft)}
+.skill-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:14px}
+.skill-grid > div{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px}
+.skill-grid h4{font-size:16px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:14px;border:1px solid var(--rule);border-radius:999px;padding:4px 10px}
+@media(max-width:1000px){.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.skill-grid .wide{grid-column:1/-1}}
+@media(max-width:520px){.skill-grid{grid-template-columns:1fr}}
+</style>
+<section class="band skills" id="skills">
+  <div class="wrap">
+    <div class="sec-head"><h2>Skills</h2><p class="mut">What I use, grouped by what it's for.</p></div>
+    <div class="skill-grid">
+      <div class="wide"><h4>Analysis and machine learning</h4><div class="chips"><span>Python</span><span>R</span><span>SQL</span><span>Statistical analysis</span><span>Machine learning</span><span>Deep learning</span><span>NLP</span><span>Survival analysis</span><span>scikit-learn</span><span>tidymodels</span><span>Dash / Plotly (Python)</span><span>SHAP</span></div></div>
+      <div><h4>BI and communication</h4><div class="chips"><span>Power BI</span><span>Tableau</span><span>Data visualization</span><span>KPI design</span><span>Stakeholder reporting</span></div></div>
+      <div><h4>Healthcare and delivery</h4><div class="chips"><span>EHR / HIS</span><span>JCIA / CBAHI</span><span>Clinical workflows</span><span>Project management</span><span>Arabic and English</span></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.dal .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 56px;align-items:start}
+.do{display:grid;gap:10px}
+.do div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:var(--soft);border-radius:12px;padding:14px}
+.do svg{width:44px;height:44px}
+.do b{display:block}
+.do span{font-size:14px;color:var(--mut)}
+.baby{font-size:clamp(20px,2.2vw,24px);font-weight:700;margin:22px 0 10px;color:var(--violet)}
+.ph{font-size:16px;font-weight:700;margin:12px 0 0}
+.post{display:flex;align-items:center;gap:12px;min-height:52px;padding:12px 16px;border:1px solid var(--rule);border-radius:12px;text-decoration:none;font-weight:600}
+.post svg{width:24px;height:24px;flex:none}
+.do .post span{flex:1;color:var(--ink);font-size:15px}
+.post em{font-style:normal;color:var(--blue);white-space:nowrap}
+.post:hover{border-color:var(--blue)}
+.case{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px;padding:16px 18px;border-radius:12px;background:var(--hero);color:#fff;text-decoration:none;max-width:560px}
+.case b{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:18px}
+.case small{display:block;color:#cfccf7;font-size:14px;margin-top:2px}
+.case > span:last-child{font-size:22px}
+.case:hover{filter:brightness(1.12)}
+@media(max-width:760px){.dal .grid{grid-template-columns:1fr}}
+</style>
+<section class="band dal" id="dal">
+  <div class="wrap grid">
+    <div>
+      <h2>Data and AI for educational initiatives</h2>
+      <p style="margin-top:16px">Since December 2025 I've been a project manager at <b>Dal</b>, a Saudi nonprofit for data science and AI education.</p>
+      <h3 class="baby">NODE (Dal × Jahez): my touchdown in project management</h3>
+      <p>It began as a partnership plan with Jahez, a leading Saudi on-demand company, and ran until final-year students started building their graduation projects on real Jahez data.</p>
+      <a class="case" href="node.html"><span><b>NODE × Jahez: recruitment outcomes</b><small>25 universities and 36 cities across the Kingdom; 165k+ campaign impressions</small></span><span aria-hidden="true">→</span></a>
+    </div>
+    <div class="do">
+      <div><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="10" fill="var(--blue)"/><path d="M12 30h20M12 22h14M12 14h8" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><p style="margin:0"><b>Portfolio delivery</b><span>Roadmaps, deliverables and resources across parallel initiatives</span></p></div>
+      <div><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="10" fill="var(--violet)"/><path d="M12 30l7-8 6 5 8-11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><p style="margin:0"><b>Tracking and reporting</b><span>Milestone reports that surface bottlenecks early</span></p></div>
+      <div><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="10" fill="#6b7190"/><circle cx="16" cy="22" r="6" fill="none" stroke="#fff" stroke-width="3"/><circle cx="28" cy="22" r="6" fill="none" stroke="#fff" stroke-width="3"/></svg><p style="margin:0"><b>Partnerships</b><span>Building relationships with corporate sponsors, including the NODE partnership with Jahez</span></p></div>
+      <h4 class="ph">Key posts</h4>
+      <a class="post" href="https://lnkd.in/p/epg58GGP"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0a66c2"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 10v7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span>NODE on LinkedIn</span><em>Open →</em></a>
+      <a class="post" href="https://www.linkedin.com/feed/update/urn:li:activity:7512514219364298752"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0a66c2"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 10v7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span>NODE on LinkedIn</span><em>Open →</em></a>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--hero);color:#f1f0ff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 56px;align-items:center}
+.contact p{color:#d9d7ff}
+.clinks{display:grid;gap:10px}
+.clinks a{display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:14px 18px;text-decoration:none;font-weight:600;min-height:52px}
+.clinks a span{font-weight:400;color:#cfccf7;font-size:14px;overflow-wrap:anywhere;text-align:right}
+.clinks a:hover{background:rgba(255,255,255,.14)}
+footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+@media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's talk.</h2>
+    </div>
+    <div class="clinks">
+      <a href="https://www.linkedin.com/in/shaykhah-a/">LinkedIn <span>linkedin.com/in/shaykhah-a</span></a>
+      <a href="https://github.com/Shmadhi">GitHub <span>github.com/Shmadhi</span></a>
+      <a href="mailto:shaykhahalmadhi@gmail.com">Email <span>shaykhahalmadhi@gmail.com</span></a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Shaykhah Almadhi</span></div></footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+/* hero CKD mini card */
+let d = "";
+for (let i = 0; i < 120; i++) {
+  const x = 12 + (i % 20) * 9.2, y = 14 + Math.floor(i / 20) * 13;
+  d += i < 70 ? `<circle cx="${x}" cy="${y}" r="3.4" fill="#2f5bea"/>` : i < 75 ? `<circle cx="${x}" cy="${y}" r="2.8" fill="none" stroke="#7a3fe4" stroke-width="1.6"/>` : `<circle cx="${x}" cy="${y}" r="3.4" fill="#c3c8dc"/>`;
+}
+$("#dots").innerHTML = d;
+
+/* ---- Radiology dashboard (simulated Q1 2026, from the repo's generate_rad_data) ---- */
+const R = {"All":{"n":10622,"noshow":4.7,"retake":4.0,"wait":14.3,"util":71.4,"tat":10.2,"r24":81.7,"unread":762,"weekly":[858,868,764,886,845,830,857,824,854,881,801,799]},"MRI":{"n":1580,"noshow":5.6,"retake":2.1,"wait":25.0,"util":88.0,"tat":32.0,"r24":9.9,"unread":109,"weekly":[131,114,107,152,100,141,137,139,121,138,128,94]},"CT":{"n":2690,"noshow":3.4,"retake":0.6,"wait":12.1,"util":82.0,"tat":10.0,"r24":100.0,"unread":195,"weekly":[206,231,186,255,213,205,200,204,216,230,183,235]},"Ultrasound":{"n":2146,"noshow":8.0,"retake":0.9,"wait":20.0,"util":76.0,"tat":14.1,"r24":100.0,"unread":148,"weekly":[188,178,148,162,165,168,184,166,182,155,164,161]},"X-Ray":{"n":3695,"noshow":2.4,"retake":9.3,"wait":8.2,"util":55.0,"tat":6.0,"r24":100.0,"unread":284,"weekly":[297,299,272,283,321,269,304,270,299,326,293,270]},"Mammography":{"n":511,"noshow":11.7,"retake":2.4,"wait":14.7,"util":65.0,"tat":47.5,"r24":1.1,"unread":26,"weekly":[36,46,51,34,46,47,32,45,36,32,33,39]}};
+const weeks = ["11 Jan","18 Jan","25 Jan","1 Feb","8 Feb","15 Feb","22 Feb","1 Mar","8 Mar","15 Mar","22 Mar","29 Mar"];
+const mods = Object.keys(R);
+let mod = "All";
+$("#modtabs").innerHTML = mods.map(m => `<button data-m="${m}" aria-pressed="${m === mod}">${m}</button>`).join("");
+const tile = (label, val, sub, warn) => `<div class="kpi${warn ? " warn" : ""}"><span>${label}</span><b>${val}</b><small>${sub}</small></div>`;
+const drawKpis = () => {
+  const r = R[mod];
+  $("#kpis").innerHTML = [
+    tile("Exams", r.n.toLocaleString("en"), mod === "All" ? "all modalities" : `${Math.round(r.n / R.All.n * 100)}% of total`),
+    tile("Routine report, median", `${r.tat} h`, "target 24 h", r.tat > 24),
+    tile("Scanner utilization", `${r.util}%`, "of operating hours", r.util > 85),
+    tile("Mean wait", `${r.wait} min`, "arrival to scan", r.wait > 20),
+    tile("No-show rate", `${r.noshow}%`, "booked slots lost", r.noshow > 8),
+    tile("Retake rate", `${r.retake}%`, "typical 4 to 11% in X-ray", r.retake > 8),
+  ].join("");
+};
+const drawR24 = () => {
+  $("#r24").innerHTML = mods.filter(m => m !== "All").sort((a, b) => R[a].r24 - R[b].r24).map(m =>
+    `<div class="row${m === mod ? " hi" : ""}${R[m].r24 < 50 ? " vi" : ""}" style="grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3.2em"><span>${m}</span><div class="bar"><i style="width:${R[m].r24}%"></i></div><output>${Math.round(R[m].r24)}%</output></div>`).join("");
+};
+const svg = $("#weekly");
+const drawWeekly = () => {
+  const W = svg.clientWidth, H = svg.clientHeight, v = R[mod].weekly;
+  if (!W || !H) return;
+  const L = 38, Rm = 10, T = 12, B = 24, max = Math.max(...v) * 1.12, min = 0;
+  const x = i => L + i * (W - L - Rm) / (v.length - 1), y = val => T + (1 - (val - min) / (max - min)) * (H - T - B);
+  const ticks = [0, Math.round(max / 2 / 10) * 10, Math.round(max * 0.95 / 10) * 10];
+  const step = W < 420 ? 3 : 2;
+  let s = ticks.map(t => `<line x1="${L}" x2="${W - Rm}" y1="${y(t)}" y2="${y(t)}" stroke="var(--rule)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end">${t}</text>`).join("");
+  s += `<path d="M${x(0)},${y(0)} ${v.map((val, i) => `L${x(i)},${y(val)}`).join(" ")} L${x(v.length - 1)},${y(0)}Z" fill="var(--blue)" opacity=".12"/>`;
+  s += `<path d="${v.map((val, i) => `${i ? "L" : "M"}${x(i)},${y(val)}`).join(" ")}" fill="none" stroke="var(--blue)" stroke-width="2.5"/>`;
+  s += v.map((val, i) => `<circle cx="${x(i)}" cy="${y(val)}" r="3.5" fill="var(--blue)"><title>Week of ${weeks[i]}: ${val} exams</title></circle>`).join("");
+  s += weeks.map((w, i) => i % step === 0 ? `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${w}</text>` : "").join("");
+  svg.innerHTML = s;
+};
+const ro = new ResizeObserver(drawWeekly); ro.observe(svg);
+const drawDash = () => {
+  $("#modtabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.m === mod)));
+  $("#wtitle").textContent = mod === "All" ? "Weekly exam volume" : `Weekly exam volume, ${mod}`;
+  drawKpis(); drawR24(); drawWeekly();
+};
+$("#modtabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { mod = b.dataset.m; drawDash(); } });
+drawDash();
+
+/* ---- Movie recommender (50-fold CV) ---- */
+const mv = [
+  {name: "No model (my average)", Spearman: 0.027, AUC: 0.519, "P@10": 0.422},
+  {name: "Genre/director profile", Spearman: 0.031, AUC: 0.477, "P@10": 0.416},
+  {name: "IMDb rating", Spearman: 0.308, AUC: 0.628, "P@10": 0.522},
+  {name: "Collaborative model", Spearman: 0.355, AUC: 0.659, "P@10": 0.602, hi: true}
+];
+const M = {
+  "P@10": {label: "Liked in top 10", fmt: v => Math.round(v * 100) + "%", max: 1, note: "Share of the top 10 predictions rated 8 or higher. Chance is 38%."},
+  "AUC": {label: "AUC", fmt: v => v.toFixed(2), max: 1, note: "The probability that a liked film ranks above one that wasn't; 0.5 is a coin flip."},
+  "Spearman": {label: "Rank correlation", fmt: v => v.toFixed(2), max: 0.5, note: "Agreement between predicted and actual order; 0 means none."}
+};
+$("#mtabs").innerHTML = Object.entries(M).map(([k, m]) => `<button data-k="${k}" aria-pressed="false">${m.label}</button>`).join("");
+const drawMovie = k => {
+  const m = M[k];
+  $("#mrows").innerHTML = mv.map(r => `<div class="row${r.hi ? " hi" : ""}"><span>${r.name}</span><div class="bar"><i style="width:${Math.max(r[k], 0) / m.max * 100}%"></i></div><output>${m.fmt(r[k])}</output></div>`).join("");
+  $("#mnote").textContent = m.note;
+  $("#mtabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === k)));
+};
+$("#mtabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) drawMovie(b.dataset.k); });
+drawMovie("P@10");
+
+/* ---- NLP (test set) ---- */
+const nModel = [["TF-IDF + Logistic Reg.", 0.604, true], ["TF-IDF + Naive Bayes", 0.604], ["TF-IDF + LR + SMOTE", 0.601], ["Word2Vec + CNN", 0.577], ["Mean Word2Vec + LR", 0.575], ["Word2Vec + BiLSTM", 0.567]];
+const nClass = [["Neoplasms", 0.928], ["Digestive system", 0.927], ["Cardiovascular", 0.914], ["Nervous system", 0.880], ["General pathological", 0.694, false, true]];
+const drawNlp = v => {
+  const byModel = v === "model";
+  const data = byModel ? nModel : nClass, lo = byModel ? 0.5 : 0.5, hi = byModel ? 0.65 : 1;
+  $("#nrows").innerHTML = data.map(([n, val, h, vi]) => `<div class="row${h ? " hi" : ""}${vi ? " vi" : ""}"><span>${n}</span><div class="bar"><i style="width:${(val - lo) / (hi - lo) * 100}%"></i></div><output>${val.toFixed(2)}</output></div>`).join("");
+  $("#ntitle").textContent = byModel ? "Test macro F1 by model" : "Test ROC AUC by class, selected model";
+  $("#nnote").textContent = byModel ? "Bars start at 0.50 to show the gaps; the linear model was selected on validation." : "Bars start at 0.5 (chance). The catch-all class is where the model, and the labels, struggle.";
+  $("#ntabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
+};
+$("#ntabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) drawNlp(b.dataset.v); });
+drawNlp("model");
+
+/* ---- CKD unit chart ---- */
+$("#units").innerHTML = Array.from({length: 120}, (_, i) => i < 70 ? `<span style="background:var(--blue)"></span>` : i < 75 ? `<span style="box-shadow:inset 0 0 0 2px var(--violet)"></span>` : `<span style="background:var(--quiet)"></span>`).join("");
+
+/* ---- Timeline ---- */
+const T0 = 2019.25;
+const tl = [
+  {from: 2019.4, to: 2020.6, c: "#6b7190", label: "Internship", title: "Clinical internship", when: "Jul 2019 to Aug 2020", text: "A year of hospital rotations after a BSc in Radiological Sciences at Princess Nourah University (GPA 4.63/5, class honors)."},
+  {from: 2020.9, to: 2021.95, c: "var(--blue)", label: "Al Dara", title: "CT/MRI Technologist II, Al Dara Hospital and Medical Center", when: "Dec 2020 to Dec 2021", text: "Managed patient scheduling and workflows in EHR and HIS, and worked with stakeholders on workflow changes that brought patient wait times down to zero."},
+  {from: 2022.0, to: 2022.17, c: "var(--blue)", label: "KFMC", title: "Medical Technologist II, King Fahad Medical City", when: "Jan 2022 to Mar 2022", text: "Provided frontline care in a tertiary stroke center."},
+  {from: 2022.17, to: 2024.6, c: "var(--blue)", label: "MNGHA", title: "MRI Technologist II, Ministry of National Guard Health Affairs", when: "Mar 2022 to Aug 2024", text: "Mapped patient journeys and care pathways across the MRI department, setting operational KPIs that reduced no-shows and improved room utilization. Mentored interns; worked to JCIA and CBAHI quality standards."},
+  {from: 2024.67, to: 2025.95, c: "var(--violet)", label: "MSc", title: "MSc Health Data Science, University of Birmingham", when: "Sep 2024 to Dec 2025", text: "Distinction, GPA 4.00/4.25. Thesis on evaluating and developing machine-learning models that generalize across randomized controlled trials."},
+  {from: 2025.95, to: 2026.7, c: "#6b7190", label: "Dal", title: "Project Manager, Dal", when: "Dec 2025 to now", text: "Running educational initiatives in data and AI for a Saudi nonprofit: roadmaps, milestone tracking and sponsor partnerships."},
+  {from: 2026.7, to: 2027, c: "var(--violet)", label: "SHC", title: "Data Science Intern, Saudi Health Council", when: "Sep 2026 to now", text: "Analyzing national healthcare data for evidence-based policy proposals, economic impact evaluations and predictive models for preventive care, alongside the Dal role."}
+];
+let th = "", last = T0;
+tl.forEach((e, i) => {
+  if (e.from > last + 0.01) th += `<span style="flex:${e.from - last}"></span>`;
+  th += `<button style="flex:${e.to - e.from};background:${e.c}" data-i="${i}" aria-pressed="false" aria-label="${e.title}">${e.label}</button>`;
+  last = e.to;
+});
+const track = $("#track"); track.innerHTML = th;
+const pick = i => {
+  const e = tl[i];
+  $("#detail").innerHTML = `<div class="when">${e.when}</div><h4>${e.title}</h4><p style="margin:0">${e.text}</p>`;
+  track.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.i === i)));
+};
+track.addEventListener("click", e => { const b = e.target.closest("button"); if (b) pick(+b.dataset.i); });
+track.addEventListener("mouseover", e => { const b = e.target.closest("button"); if (b) pick(+b.dataset.i); });
+pick(2);
+}
+</script>
+</body>
+</html>
