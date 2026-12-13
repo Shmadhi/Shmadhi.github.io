@@ -42,7 +42,7 @@ nav a:hover{color:var(--blue)}
 nav a.pill{color:#fff;background:var(--blue);padding:8px 14px;border-radius:8px}
 nav a.pill:hover{color:#fff;filter:brightness(1.1)}
 </style>
-<nav><div class="wrap"><b>Shaykhah Almadhi</b><ul><li><a href="#work">Work</a></li><li><a href="#story">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#dal">Dal</a></li><li><a class="pill" href="https://www.linkedin.com/in/shaykhah-a/">LinkedIn</a></li></ul></div></nav>
+<nav><div class="wrap"><b>Shaykhah Almadhi</b><ul><li><a href="#work">Work</a></li><li><a href="#story">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#dal">Education</a></li><li><a class="pill" href="https://www.linkedin.com/in/shaykhah-a/">LinkedIn</a></li></ul></div></nav>
 
 <style>
 .hero{background:var(--hero);color:#f1f0ff;padding-bottom:clamp(40px,5vw,64px)}
@@ -352,6 +352,16 @@ svg text{font:12px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:va
 .case small{display:block;color:#cfccf7;font-size:14px;margin-top:2px}
 .case > span:last-child{font-size:22px}
 .case:hover{filter:brightness(1.12)}
+.ws{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:8px;margin-top:8px}
+.ws-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 56px;align-items:start}
+.mix{background:var(--soft);border-radius:12px;padding:16px}
+.mix h4{font-size:16px;margin:0 0 4px}
+.mix .stack{display:flex;gap:2px;height:22px;margin:12px 0 10px}
+.mix .stack i{display:block;height:100%}
+.mix .stack i:first-child{border-radius:4px 0 0 4px}.mix .stack i:last-child{border-radius:0 4px 4px 0}
+.ws .post span{flex:1;color:var(--ink);font-size:15px}
+.ws .posts{display:grid;gap:10px;margin-top:12px}
+@media(max-width:760px){.ws-grid{grid-template-columns:1fr}}
 @media(max-width:760px){.dal .grid{grid-template-columns:1fr}}
 </style>
 <section class="band dal" id="dal">
@@ -370,6 +380,27 @@ svg text{font:12px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:va
       <h4 class="ph">Key posts</h4>
       <a class="post" href="https://lnkd.in/p/epg58GGP"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0a66c2"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 10v7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span>NODE on LinkedIn</span><em>Open →</em></a>
       <a class="post" href="https://www.linkedin.com/feed/update/urn:li:activity:7512514219364298752"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0a66c2"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 10v7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span>NODE on LinkedIn</span><em>Open →</em></a>
+    </div>
+    <div class="ws">
+      <h3 class="baby">Workshops: predictive models for clinical decisions</h3>
+      <div class="ws-grid">
+        <div>
+          <p>I also run hands-on AI workshops. For SAAI, I led one on building predictive models in healthcare: framing the clinical problem, preparing the data, building and evaluating the model, interpreting its results, and using its outputs to support medical decisions.</p>
+        </div>
+        <div>
+          <div class="mix" role="img" aria-label="Audience background: 67% technical, 26% healthcare, 8% other, of 39 who answered">
+            <h4>Who was in the room</h4>
+            <span class="mut" style="font-size:14px">41 live participants; background poll, 39 answers</span>
+            <div class="stack"><i style="flex:67;background:var(--blue)"></i><i style="flex:26;background:var(--violet)"></i><i style="flex:8;background:var(--quiet)"></i></div>
+            <div class="legend"><span><i style="background:var(--blue)"></i>Technical 67%</span><span><i style="background:var(--violet)"></i>Healthcare 26%</span><span><i style="background:var(--quiet)"></i>Other 8%</span></div>
+          </div>
+          <h4 class="ph">Key posts</h4>
+          <div class="posts">
+            <a class="post" href="https://lnkd.in/p/eHjSx43i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0a66c2"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 10v7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span>Workshop on LinkedIn</span><em>Open →</em></a>
+            <a class="post" href="https://www.linkedin.com/posts/saai-sa_aebaepaehaey-aepaesaebaepaehaeyaeuabraesaesaetaehaezaepaer-activity-7510315720103235586-OMXM"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0a66c2"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 10v7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span>SAAI announcement</span><em>Open →</em></a>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
