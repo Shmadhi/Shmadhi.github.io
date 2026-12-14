@@ -6,20 +6,20 @@
 <title>Shaykhah Almadhi Portfolio</title>
 <meta name="claude:search" content="A professional data science portfolio with an indigo hero, a row of project result cards, an interactive career timeline and project sections with live charts: a radiology operations dashboard filterable by modality, model comparisons for a movie recommender and a medical text classifier, and a patient dot chart for kidney disease screening. Modern blue and violet palette on white; resembles a personal portfolio or analytics showcase.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE  professional, modern, precise: an analyst's portfolio that proves claims with charts
    IDEA   an analytics workspace: each project is a panel with its own live chart, like a well-made BI report
    PICTURE the radiology operations dashboard, plus a row of result cards drawn from every repository
    COLOUR white ground, deep indigo hero field, blue for data marks, violet as the one sharp accent
-   TYPE   Plus Jakarta Sans (display) + Inter (text)
+   TYPE   Plus Jakarta Sans throughout
    LAYOUT hero across the top with result cards beneath; sections as bands; text beside chart; phone stacks */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d18);--ink:light-dark(#111427,#eceefa);--mut:light-dark(#596079,#a3a9c4);--soft:light-dark(#f4f5fb,#121528);--card:light-dark(#ffffff,#161a31);--rule:light-dark(#e3e6f2,#262b48);--hero:light-dark(#25226b,#191748);--blue:light-dark(#2f5bea,#7194ff);--violet:light-dark(#7a3fe4,#b08cff);--quiet:light-dark(#c3c8dc,#3b4166);--good:light-dark(#11865b,#4fd1a0)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#ffffff,#0b0d18);--ink:light-dark(#111427,#eceefa);--mut:light-dark(#596079,#a3a9c4);--soft:light-dark(#f4f5fb,#121528);--card:light-dark(#ffffff,#161a31);--rule:light-dark(#e3e6f2,#262b48);--hero:light-dark(#25226b,#191748);--blue:light-dark(#2f5bea,#7194ff);--violet:light-dark(#7a3fe4,#b08cff);--quiet:light-dark(#c3c8dc,#3b4166);--good:light-dark(#11865b,#4fd1a0)}
+
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,h4{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0}
 h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}h3{font-size:clamp(22px,2.4vw,28px);font-weight:700}
 a{color:inherit}p{margin:0 0 .8em;max-width:68ch}
 .band{padding-block:clamp(40px,5vw,80px);padding-inline:max(5vw,16px)}
@@ -42,7 +42,7 @@ nav a:hover{color:var(--blue)}
 nav a.pill{color:#fff;background:var(--blue);padding:8px 14px;border-radius:8px}
 nav a.pill:hover{color:#fff;filter:brightness(1.1)}
 </style>
-<nav><div class="wrap"><b>Shaykhah Almadhi</b><ul><li><a href="#work">Work</a></li><li><a href="#story">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#dal">Education</a></li><li><a class="pill" href="https://www.linkedin.com/in/shaykhah-a/">LinkedIn</a></li></ul></div></nav>
+<nav><div class="wrap"><b>Shaykhah Almadhi</b><ul><li><a href="#work">Work</a></li><li><a href="#story">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#dal">Education</a></li></ul></div></nav>
 
 <style>
 .hero{background:var(--hero);color:#f1f0ff;padding-bottom:clamp(40px,5vw,64px)}
@@ -73,7 +73,7 @@ nav a.pill:hover{color:#fff;filter:brightness(1.1)}
     <div class="top">
       <div>
         <h1 style="font-size:clamp(19px,2vw,24px);font-weight:600;line-height:1.45;max-width:46ch">A professional who speaks both languages: data and clinical care. Committed to bridging healthcare expertise and data science to create innovative solutions that facilitate growth and drive evidence-based decision-making.</h1>
-        <div class="cta"><a class="p" href="#work">See the work</a><a class="s" href="https://www.linkedin.com/in/shaykhah-a/">LinkedIn</a><a class="s" href="https://github.com/Shmadhi">GitHub</a></div>
+        <div class="cta"><a class="p" href="#work">See the work</a><a class="s" href="https://github.com/Shmadhi">GitHub</a></div>
       </div>
       <div class="facts">
         <div><b>5+ yrs</b><span>Clinical experience, three hospitals</span></div>
@@ -138,7 +138,7 @@ nav a.pill:hover{color:#fff;filter:brightness(1.1)}
 .dash-charts > div{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px}
 .dash-charts h5{margin:0 0 6px;font-size:14px;font-weight:600}
 .fig{position:relative;height:170px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
-svg text{font:12px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--card);stroke-width:3px}
+svg text{font:12px "Plus Jakarta Sans",sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--card);stroke-width:3px}
 @media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-charts{grid-template-columns:1fr}}
 </style>
     <article class="proj" id="p-radiology">
@@ -300,8 +300,8 @@ svg text{font:12px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:va
   <div class="wrap grid">
     <div>
       <h2>Clinical experience is my edge.</h2>
-      <p style="margin-top:16px">Five years in CT, MRI and frontline stroke care taught me how hospital data is made: who enters it, where it breaks, and how a number on a dashboard becomes a decision at the scanner.</p>
-      <p>The MSc gave me the methods. Now I work between the two worlds, speaking to clinicians about workflows and to engineers about pipelines.</p>
+      <p style="margin-top:16px">Five years on hospital floors taught me how hospital data is made: who enters it, where it breaks, and how a number on a dashboard becomes a decision at the scanner.</p>
+      <p>The MSc gave me the methods. Now I work between the two worlds.</p>
     </div>
     <div>
       <div class="track" id="track" role="group" aria-label="Career timeline: select a stage"></div>
@@ -324,7 +324,7 @@ svg text{font:12px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:va
 </style>
 <section class="band skills" id="skills">
   <div class="wrap">
-    <div class="sec-head"><h2>Skills</h2><p class="mut">What I use, grouped by what it's for.</p></div>
+    <div class="sec-head"><h2>Skills</h2></div>
     <div class="skill-grid">
       <div class="wide"><h4>Analysis and machine learning</h4><div class="chips"><span>Python</span><span>R</span><span>SQL</span><span>Statistical analysis</span><span>Machine learning</span><span>Deep learning</span><span>NLP</span><span>Survival analysis</span><span>scikit-learn</span><span>tidymodels</span><span>Dash / Plotly (Python)</span><span>SHAP</span></div></div>
       <div><h4>BI and communication</h4><div class="chips"><span>Power BI</span><span>Tableau</span><span>Data visualization</span><span>KPI design</span><span>Stakeholder reporting</span></div></div>
@@ -392,7 +392,7 @@ svg text{font:12px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:va
       <h3 class="baby">Workshop: building predictive models</h3>
       <div class="ws-grid">
         <div>
-          <p>I was invited to host a hands-on data science and AI workshop on building predictive models in healthcare. It covered framing the problem, preparing the data, building and evaluating the model, interpreting its results, and using its outputs to support medical decisions.</p>
+          <p>I was invited to host a hands-on workshop on building predictive models in healthcare, from framing the problem to using model outputs in medical decisions.</p>
           <a class="case" href="workshop.html"><span><b>Inside the workshop</b><small>Slides, audience and key posts</small></span><span aria-hidden="true">→</span></a>
         </div>
         <div>
@@ -534,10 +534,10 @@ $("#units").innerHTML = Array.from({length: 120}, (_, i) => i < 70 ? `<span styl
 /* ---- Timeline ---- */
 const T0 = 2019.25;
 const tl = [
-  {from: 2019.67, to: 2020.25, c: "var(--blue)", label: "KFSH", title: "Clinical internship, King Faisal Specialist Hospital", when: "Sep 2019 to Mar 2020", text: "Started the internship year after a BSc in Radiological Sciences at Princess Nourah University (GPA 4.63/5, class honors)."},
-  {from: 2020.25, to: 2020.67, c: "var(--blue)", label: "KAAUH", title: "Clinical internship, King Abdullah bin Abdulaziz University Hospital (PNU)", when: "Apr 2020 to Aug 2020", text: "Completed the internship year at Princess Nourah University's hospital."},
+  {from: 2019.67, to: 2020.25, c: "var(--blue)", label: "KFSH&RC", title: "Clinical internship, King Faisal Specialist Hospital & Research Center", when: "Sep 2019 to Mar 2020", text: "Started the internship year after a BSc in Radiological Sciences at Princess Nourah University (GPA 4.63/5, class honors)."},
+  {from: 2020.25, to: 2020.67, c: "var(--blue)", label: "KAAUH", title: "Clinical internship, King Abdullah Bin Abdulaziz University Hospital", when: "Apr 2020 to Aug 2020", text: "Completed the internship year at Princess Nourah University's hospital."},
   {from: 2020.9, to: 2021.95, c: "var(--blue)", label: "Al Dara", title: "CT/MRI Technologist II, Al Dara Hospital and Medical Center", when: "Dec 2020 to Dec 2021", text: "Managed patient scheduling and workflows in EHR and HIS, and worked with stakeholders on workflow changes that brought patient wait times down to zero."},
-  {from: 2022.0, to: 2022.17, c: "var(--blue)", label: "KFMC", title: "Medical Technologist II, King Fahad Medical City", when: "Jan 2022 to Mar 2022", text: "Provided frontline care in a tertiary stroke center."},
+  {from: 2022.0, to: 2022.17, c: "var(--blue)", label: "KFMC", title: "CT Technologist II, King Fahad Medical City", when: "Jan 2022 to Mar 2022", text: "Provided frontline care in a tertiary stroke center."},
   {from: 2022.17, to: 2024.6, c: "var(--blue)", label: "MNGHA", title: "MRI Technologist II, Ministry of National Guard Health Affairs", when: "Mar 2022 to Aug 2024", text: "Mapped patient journeys and care pathways across the MRI department, setting operational KPIs that reduced no-shows and improved room utilization. Mentored interns; worked to JCIA and CBAHI quality standards."},
   {from: 2024.67, to: 2025.95, c: "var(--violet)", label: "MSc", title: "MSc Health Data Science, University of Birmingham", when: "Sep 2024 to Dec 2025", text: "Distinction, GPA 4.00/4.25. Thesis on evaluating and developing machine-learning models that generalize across randomized controlled trials."},
   {from: 2025.95, to: 2026.7, c: "#6b7190", label: "Dal", title: "Project Manager, Dal", when: "Dec 2025 to now", text: "Running educational initiatives in data and AI for a Saudi nonprofit: roadmaps, milestone tracking and sponsor partnerships."},
@@ -558,6 +558,131 @@ const pick = i => {
 track.addEventListener("click", e => { const b = e.target.closest("button"); if (b) pick(+b.dataset.i); });
 track.addEventListener("mouseover", e => { const b = e.target.closest("button"); if (b) pick(+b.dataset.i); });
 pick(3);
+}
+</script>
+
+<style>
+/* ---- Interactive layer ---- */
+.progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:20;background:linear-gradient(90deg,var(--blue),var(--violet));transform-origin:0 50%;transform:scaleX(0)}
+nav a.on{color:var(--blue);box-shadow:inset 0 -2px 0 var(--blue)}
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero > .wrap{position:relative;z-index:1}
+#net{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.mini{transform-style:preserve-3d;will-change:transform;transition:transform .25s ease,box-shadow .25s ease}
+.mini:hover{box-shadow:0 18px 40px rgba(10,8,60,.35)}
+.proj{background-image:radial-gradient(420px circle at var(--mx,50%) var(--my,-40%),color-mix(in srgb,var(--violet) 9%,transparent),transparent 70%);transition:border-color .3s}
+.proj:hover{border-color:color-mix(in srgb,var(--violet) 40%,var(--rule))}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.chips span{transition:background .2s,color .2s,border-color .2s,transform .2s}
+.chips span:hover{background:var(--blue);border-color:var(--blue);color:#fff;transform:translateY(-2px)}
+.facts div{transition:transform .25s,background .25s}
+.facts div:hover{transform:translateY(-3px);background:rgba(255,255,255,.13)}
+.totop{position:fixed;right:18px;bottom:18px;z-index:15;width:46px;height:46px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:20px;box-shadow:0 8px 24px rgba(20,20,80,.3);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}}
+</style>
+<div class="progress" aria-hidden="true"></div>
+<button class="totop" type="button" aria-label="Back to top">↑</button>
+<script>
+{
+const root = document.documentElement;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+root.classList.add("js");
+
+/* scroll progress + back to top */
+const bar = document.querySelector(".progress"), top = document.querySelector(".totop");
+const onScroll = () => {
+  const h = document.documentElement.scrollHeight - innerHeight;
+  bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+  top.classList.toggle("show", scrollY > innerHeight);
+};
+addEventListener("scroll", onScroll, {passive: true}); onScroll();
+top.addEventListener("click", () => scrollTo({top: 0, behavior: reduce ? "auto" : "smooth"}));
+
+/* active section in nav */
+const links = [...document.querySelectorAll('nav a[href^="#"]')];
+const secObs = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+}), {rootMargin: "-45% 0px -50% 0px"});
+links.forEach(a => { const s = document.querySelector(a.getAttribute("href")); if (s) secObs.observe(s); });
+
+/* count-up numbers */
+const countUp = el => {
+  const m = el.textContent.trim().match(/^(\d+(?:\.\d+)?)(.*)$/);
+  if (!m || reduce) return;
+  const end = parseFloat(m[1]), dec = (m[1].split(".")[1] || "").length, rest = m[2], t0 = performance.now(), dur = 1100;
+  const step = t => { const k = Math.min(1, (t - t0) / dur), v = end * (1 - Math.pow(1 - k, 3)); el.textContent = v.toFixed(dec) + rest; if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+};
+
+/* reveal on scroll, bars grow in */
+const items = document.querySelectorAll(".sec-head, .proj, .more article, .story .grid > div, .skill-grid > div, .dal .grid > div:not(.ws), .ws, .contact .wrap > div");
+items.forEach((el, i) => {
+  el.classList.add("rv");
+  const sib = [...el.parentElement.children].filter(c => c.classList.contains("rv"));
+  el.style.transitionDelay = (sib.indexOf(el) % 4) * 90 + "ms";
+});
+const revObs = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target; el.classList.add("in"); revObs.unobserve(el);
+  el.querySelectorAll(".bar i").forEach(b => { const w = b.style.width; b.style.width = "0"; b.offsetWidth; b.style.width = w; });
+  el.querySelectorAll(".stats b").forEach(countUp);
+}), {threshold: 0.12});
+items.forEach(el => revObs.observe(el));
+document.querySelectorAll(".facts b").forEach(countUp);
+
+/* spotlight on project panels */
+document.querySelectorAll(".proj").forEach(p => p.addEventListener("pointermove", e => {
+  const r = p.getBoundingClientRect();
+  p.style.setProperty("--mx", e.clientX - r.left + "px"); p.style.setProperty("--my", e.clientY - r.top + "px");
+}));
+
+/* tilt on hero cards */
+if (!reduce) document.querySelectorAll(".mini").forEach(c => {
+  c.addEventListener("pointermove", e => {
+    const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    c.style.transform = `perspective(700px) rotateX(${-y * 10}deg) rotateY(${x * 12}deg) translateY(-4px)`;
+  });
+  c.addEventListener("pointerleave", () => { c.style.transform = ""; });
+});
+
+/* data network behind the hero, follows the pointer */
+const hero = document.querySelector(".hero"), cv = document.createElement("canvas");
+cv.id = "net"; cv.setAttribute("aria-hidden", "true"); hero.prepend(cv);
+const ctx = cv.getContext("2d");
+let W = 0, H = 0, pts = [], mouse = {x: -999, y: -999}, run = true, raf = 0;
+const size = () => {
+  const d = Math.min(devicePixelRatio || 1, 2); W = hero.clientWidth; H = hero.clientHeight;
+  cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+  const n = Math.round(Math.min(90, W * H / 14000));
+  pts = Array.from({length: n}, () => ({x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: Math.random() * 1.6 + 1}));
+};
+const draw = () => {
+  ctx.clearRect(0, 0, W, H);
+  for (const p of pts) {
+    if (!reduce) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; }
+    const dx = mouse.x - p.x, dy = mouse.y - p.y, dm = Math.hypot(dx, dy);
+    if (dm < 160 && !reduce) { p.x += dx * .004; p.y += dy * .004; }
+  }
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i];
+    for (let j = i + 1; j < pts.length; j++) {
+      const b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 120) { ctx.strokeStyle = `rgba(160,170,255,${(1 - d / 120) * .28})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+    }
+    const dm = Math.hypot(mouse.x - a.x, mouse.y - a.y);
+    if (dm < 160) { ctx.strokeStyle = `rgba(176,140,255,${(1 - dm / 160) * .55})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
+    ctx.fillStyle = dm < 160 ? "rgba(200,180,255,.95)" : "rgba(190,195,255,.55)";
+    ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.283); ctx.fill();
+  }
+  if (run && !reduce) raf = requestAnimationFrame(draw);
+};
+size(); draw();
+new ResizeObserver(() => { size(); if (reduce) draw(); }).observe(hero);
+hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); mouse = {x: e.clientX - r.left, y: e.clientY - r.top}; if (reduce) draw(); });
+hero.addEventListener("pointerleave", () => { mouse = {x: -999, y: -999}; if (reduce) draw(); });
+new IntersectionObserver(es => { run = es[0].isIntersecting; cancelAnimationFrame(raf); if (run && !reduce) raf = requestAnimationFrame(draw); }).observe(hero);
 }
 </script>
 </body>

@@ -6,19 +6,19 @@
 <title>NODE x Jahez Case Study</title>
 <meta name="claude:search" content="A short outcomes report for NODE, a student data program run by a data and AI nonprofit in partnership with a delivery company: universities and cities reached, total campaign impressions, and outreach figures. Indigo and blue page with large figures; resembles a project results summary.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE  results summary: figures only, each with its unit and context
    IDEA   a one-page outcomes sheet, the kind attached to an annual report
    PICTURE large recorded figures, and reach by channel as bars
    COLOUR white, indigo band, blue marks, violet accent (matches the portfolio)
-   TYPE   Plus Jakarta Sans + Inter
+   TYPE   Plus Jakarta Sans throughout
    LAYOUT title band with recruitment figures; two outcome panels side by side; posts; footer */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d18);--ink:light-dark(#111427,#eceefa);--mut:light-dark(#596079,#a3a9c4);--soft:light-dark(#f4f5fb,#121528);--card:light-dark(#ffffff,#161a31);--rule:light-dark(#e3e6f2,#262b48);--hero:light-dark(#25226b,#191748);--blue:light-dark(#2f5bea,#7194ff);--violet:light-dark(#7a3fe4,#b08cff);--quiet:light-dark(#c3c8dc,#3b4166)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#ffffff,#0b0d18);--ink:light-dark(#111427,#eceefa);--mut:light-dark(#596079,#a3a9c4);--soft:light-dark(#f4f5fb,#121528);--card:light-dark(#ffffff,#161a31);--rule:light-dark(#e3e6f2,#262b48);--hero:light-dark(#25226b,#191748);--blue:light-dark(#2f5bea,#7194ff);--violet:light-dark(#7a3fe4,#b08cff);--quiet:light-dark(#c3c8dc,#3b4166)}
+
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;line-height:1.12;text-wrap:balance;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.12;text-wrap:balance;margin:0}
 h2{font-size:clamp(24px,3vw,32px);font-weight:800}h3{font-size:18px;font-weight:700}
 a{color:inherit}p{margin:0 0 .8em;max-width:68ch}
 .band{padding-block:clamp(36px,5vw,64px);padding-inline:max(5vw,16px)}
@@ -115,5 +115,42 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-betw
   </div>
 </section>
 <footer><div class="wrap"><span>Shaykhah Almadhi · Project manager, Dal</span><span>Figures recorded by Dal as of 12 Jul 2026.</span></div></footer>
+
+<style>
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.figs div,.posts a,.shots img,.panel{transition:transform .25s,border-color .25s,box-shadow .25s}
+.figs div:hover{transform:translateY(-3px)}
+.panel:hover,.posts a:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(20,20,80,.12)}
+.progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:20;background:linear-gradient(90deg,var(--blue),var(--violet));transform-origin:0 50%;transform:scaleX(0)}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}}
+</style>
+<div class="progress" aria-hidden="true"></div>
+<script>
+{
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.classList.add("js");
+const bar = document.querySelector(".progress");
+const onScroll = () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; };
+addEventListener("scroll", onScroll, {passive: true}); onScroll();
+const countUp = el => {
+  const m = el.textContent.trim().match(/^([\d,]+(?:\.\d+)?)(.*)$/);
+  if (!m || reduce) return;
+  const raw = m[1].replace(/,/g, ""), end = parseFloat(raw), dec = (raw.split(".")[1] || "").length, comma = m[1].includes(","), rest = m[2], t0 = performance.now();
+  const fmt = v => comma ? Math.round(v).toLocaleString("en") : v.toFixed(dec);
+  const step = t => { const k = Math.min(1, (t - t0) / 1200), v = end * (1 - Math.pow(1 - k, 3)); el.textContent = fmt(v) + rest; if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+};
+document.querySelectorAll(".figs b").forEach(countUp);
+const items = document.querySelectorAll(".panel, .shots a, .mix, .posts a, h2");
+items.forEach((el, i) => { el.classList.add("rv"); el.style.transitionDelay = (i % 3) * 90 + "ms"; });
+const obs = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target; el.classList.add("in"); obs.unobserve(el);
+  el.querySelectorAll(".num, .list b").forEach(countUp);
+}), {threshold: 0.12});
+items.forEach(el => obs.observe(el));
+}
+</script>
 </body>
 </html>
