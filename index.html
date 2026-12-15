@@ -294,6 +294,12 @@ svg text{font:12px "Plus Jakarta Sans",sans-serif;fill:var(--mut);paint-order:st
 .detail .when{font-size:14px;font-weight:600;color:var(--violet);margin-bottom:6px}
 .detail h4{font-size:20px;margin-bottom:8px}
 .story .legend i{border-radius:3px}
+.badge{display:inline-grid;place-items:center;flex:none;width:60px;height:60px;border-radius:12px;background:#fff;border:1px solid var(--rule);font-size:12px;font-weight:800;color:var(--blue);letter-spacing:-.01em;text-align:center;line-height:1.1;overflow:hidden;padding:4px}
+.badge img{width:100%;height:100%;object-fit:contain}
+.dhead{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.dhead h4{margin:0}
+.dhead .badge{animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 @media(max-width:760px){.story .grid{grid-template-columns:1fr}.track button{font-size:0;padding:0}}
 </style>
 <section class="band story" id="story">
@@ -305,8 +311,8 @@ svg text{font:12px "Plus Jakarta Sans",sans-serif;fill:var(--mut);paint-order:st
     </div>
     <div>
       <div class="track" id="track" role="group" aria-label="Career timeline: select a stage"></div>
-      <div class="years"><span>2019</span><span>2021</span><span>2023</span><span>2025</span><span>2027</span></div>
-      <div class="legend" style="margin-top:12px"><span><i style="background:var(--blue)"></i>Clinical</span><span><i style="background:var(--violet)"></i>Data science</span><span><i style="background:#6b7190"></i>Training and community</span></div>
+      <div class="years"><span>2015</span><span>2017</span><span>2019</span><span>2021</span><span>2023</span><span>2025</span><span>2027</span></div>
+      <div class="legend" style="margin-top:12px"><span><i style="background:var(--blue)"></i>Clinical</span><span><i style="background:var(--violet)"></i>Education and data science</span><span><i style="background:#6b7190"></i>Training and community</span></div>
       <div class="detail" id="detail" aria-live="polite"></div>
     </div>
   </div>
@@ -425,9 +431,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-betw
       <h2>Let's talk.</h2>
     </div>
     <div class="clinks">
+      <a href="mailto:shaykhahalmadhi@gmail.com">Email <span>shaykhahalmadhi@gmail.com</span></a>
       <a href="https://www.linkedin.com/in/shaykhah-a/">LinkedIn <span>linkedin.com/in/shaykhah-a</span></a>
       <a href="https://github.com/Shmadhi">GitHub <span>github.com/Shmadhi</span></a>
-      <a href="mailto:shaykhahalmadhi@gmail.com">Email <span>shaykhahalmadhi@gmail.com</span></a>
     </div>
   </div>
 </section>
@@ -532,16 +538,31 @@ drawNlp("model");
 $("#units").innerHTML = Array.from({length: 120}, (_, i) => i < 70 ? `<span style="background:var(--blue)"></span>` : i < 75 ? `<span style="box-shadow:inset 0 0 0 2px var(--violet)"></span>` : `<span style="background:var(--quiet)"></span>`).join("");
 
 /* ---- Timeline ---- */
-const T0 = 2019.25;
+/* organization badges: drop a logo file into img/logos/ and list it here */
+const ORGS = {
+  kfshrc: {short: "KFSH&RC", name: "King Faisal Specialist Hospital & Research Center"},
+  kaauh: {short: "KAAUH", name: "King Abdullah Bin Abdulaziz University Hospital"},
+  aldara: {short: "Al Dara", name: "Al Dara Hospital and Medical Center"},
+  kfmc: {short: "KFMC", name: "King Fahad Medical City"},
+  mngha: {short: "MNGHA", name: "Ministry of National Guard Health Affairs"},
+  uob: {short: "UoB", name: "University of Birmingham"},
+  pnu: {short: "PNU", name: "Princess Nourah Bint Abdulrahman University"},
+  dal: {short: "Dal", name: "Dal"},
+  shc: {short: "SHC", name: "Saudi Health Council"}
+};
+const LOGOS = Object.fromEntries(Object.keys(ORGS).map(k => [k, `img/logos/${k}.png`]));
+const badge = o => LOGOS[o] ? `<span class="badge"><img src="${LOGOS[o]}" alt="${ORGS[o].name} logo"></span>` : `<span class="badge" aria-hidden="true"${ORGS[o].short.length > 5 ? ' style="font-size:10px"' : ""}>${ORGS[o].short}</span>`;
+const T0 = 2015;
 const tl = [
-  {from: 2019.67, to: 2020.25, c: "var(--blue)", label: "KFSH&RC", title: "Clinical internship, King Faisal Specialist Hospital & Research Center", when: "Sep 2019 to Mar 2020", text: "Started the internship year after a BSc in Radiological Sciences at Princess Nourah University (GPA 4.63/5, class honors)."},
-  {from: 2020.25, to: 2020.67, c: "var(--blue)", label: "KAAUH", title: "Clinical internship, King Abdullah Bin Abdulaziz University Hospital", when: "Apr 2020 to Aug 2020", text: "Completed the internship year at Princess Nourah University's hospital."},
-  {from: 2020.9, to: 2021.95, c: "var(--blue)", label: "Al Dara", title: "CT/MRI Technologist II, Al Dara Hospital and Medical Center", when: "Dec 2020 to Dec 2021", text: "Managed patient scheduling and workflows in EHR and HIS, and worked with stakeholders on workflow changes that brought patient wait times down to zero."},
-  {from: 2022.0, to: 2022.17, c: "var(--blue)", label: "KFMC", title: "CT Technologist II, King Fahad Medical City", when: "Jan 2022 to Mar 2022", text: "Provided frontline care in a tertiary stroke center."},
-  {from: 2022.17, to: 2024.6, c: "var(--blue)", label: "MNGHA", title: "MRI Technologist II, Ministry of National Guard Health Affairs", when: "Mar 2022 to Aug 2024", text: "Mapped patient journeys and care pathways across the MRI department, setting operational KPIs that reduced no-shows and improved room utilization. Mentored interns; worked to JCIA and CBAHI quality standards."},
-  {from: 2024.67, to: 2025.95, c: "var(--violet)", label: "MSc", title: "MSc Health Data Science, University of Birmingham", when: "Sep 2024 to Dec 2025", text: "Distinction, GPA 4.00/4.25. Thesis on evaluating and developing machine-learning models that generalize across randomized controlled trials."},
-  {from: 2025.95, to: 2026.7, c: "#6b7190", label: "Dal", title: "Project Manager, Dal", when: "Dec 2025 to now", text: "Running educational initiatives in data and AI for a Saudi nonprofit: roadmaps, milestone tracking and sponsor partnerships."},
-  {from: 2026.7, to: 2027, c: "var(--violet)", label: "SHC", title: "Data Science Intern, Saudi Health Council", when: "Sep 2026 to now", text: "Analyzing national healthcare data for evidence-based policy proposals, economic impact evaluations and predictive models for preventive care, alongside the Dal role."}
+  {org: "pnu", from: 2015, to: 2019.6, c: "var(--violet)", label: "BSc", title: "BSc Radiological Sciences, Princess Nourah Bint Abdulrahman University", when: "2015 to 2019", text: "Bachelor of Science in Radiological Sciences. GPA 4.63/5.00, Class Honor."},
+  {from: 2019.67, to: 2020.25, c: "var(--blue)", org: "kfshrc", label: "KFSH&RC", title: "Clinical internship, King Faisal Specialist Hospital & Research Center", when: "Sep 2019 to Mar 2020", text: "Started the internship year after the BSc in Radiological Sciences."},
+  {from: 2020.25, to: 2020.67, c: "var(--blue)", org: "kaauh", label: "KAAUH", title: "Clinical internship, King Abdullah Bin Abdulaziz University Hospital", when: "Apr 2020 to Aug 2020", text: "Completed the internship year at Princess Nourah University's hospital."},
+  {from: 2020.9, to: 2021.95, c: "var(--blue)", org: "aldara", label: "Al Dara", title: "CT/MRI Technologist II, Al Dara Hospital and Medical Center", when: "Dec 2020 to Dec 2021", text: "Managed patient scheduling and workflows in EHR and HIS, and worked with stakeholders on workflow changes that brought patient wait times down to zero."},
+  {from: 2022.0, to: 2022.17, c: "var(--blue)", org: "kfmc", label: "KFMC", title: "CT Technologist II, King Fahad Medical City", when: "Jan 2022 to Mar 2022", text: "Provided frontline care in a tertiary stroke center."},
+  {from: 2022.17, to: 2024.6, c: "var(--blue)", org: "mngha", label: "MNGHA", title: "MRI Technologist II, Ministry of National Guard Health Affairs", when: "Mar 2022 to Aug 2024", text: "Mapped patient journeys and care pathways across the MRI department, setting operational KPIs that reduced no-shows and improved room utilization. Mentored interns; worked to JCIA and CBAHI quality standards."},
+  {from: 2024.67, to: 2025.95, c: "var(--violet)", org: "uob", label: "MSc", title: "MSc Health Data Science, University of Birmingham", when: "Sep 2024 to Dec 2025", text: "Distinction, GPA 4.00/4.25. Thesis on evaluating and developing machine-learning models that generalize across randomized controlled trials."},
+  {from: 2025.95, to: 2026.7, c: "#6b7190", org: "dal", label: "Dal", title: "Project Manager, Dal", when: "Dec 2025 to now", text: "Running educational initiatives in data and AI for a Saudi nonprofit: roadmaps, milestone tracking and sponsor partnerships."},
+  {from: 2026.7, to: 2027, c: "var(--violet)", org: "shc", label: "SHC", title: "Data Science Intern, Saudi Health Council", when: "Sep 2026 to now", text: "Analyzing national healthcare data for evidence-based policy proposals, economic impact evaluations and predictive models for preventive care, alongside the Dal role."}
 ];
 let th = "", last = T0;
 tl.forEach((e, i) => {
@@ -552,12 +573,12 @@ tl.forEach((e, i) => {
 const track = $("#track"); track.innerHTML = th;
 const pick = i => {
   const e = tl[i];
-  $("#detail").innerHTML = `<div class="when">${e.when}</div><h4>${e.title}</h4><p style="margin:0">${e.text}</p>`;
+  $("#detail").innerHTML = `<div class="dhead">${badge(e.org)}<div><div class="when">${e.when}</div><h4>${e.title}</h4></div></div><p style="margin:0">${e.text}</p>`;
   track.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.i === i)));
 };
 track.addEventListener("click", e => { const b = e.target.closest("button"); if (b) pick(+b.dataset.i); });
 track.addEventListener("mouseover", e => { const b = e.target.closest("button"); if (b) pick(+b.dataset.i); });
-pick(3);
+pick(5);
 }
 </script>
 
